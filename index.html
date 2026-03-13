@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedGuardian – Medication Reminder & Monitoring</title>
+  <meta name="description" content="MedGuardian helps elderly patients remember medications and lets caretakers monitor adherence in real time." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!--  REGISTRATION                                                -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <div id="register-screen" class="screen active">
+    <div class="auth-container">
+      <div class="auth-blob"></div>
+      <div class="auth-blob auth-blob-2"></div>
+
+      <h1 class="brand-name"><span class="brand-med">Med</span>Guardian</h1>
+      <p class="auth-sub">Intelligent medication management</p>
+
+      <form id="register-form" class="auth-form" autocomplete="off">
+        <!-- Step 1 -->
+        <div class="reg-step active" id="reg-step-1">
+          <p class="step-title">Select your role</p>
+          <div class="role-grid">
+            <button type="button" class="role-tile reg-role-btn" data-role="patient" id="reg-role-patient">
+              <div class="role-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0z"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></div>
+              <span class="role-name">Patient</span>
+              <span class="role-desc">Reminders & tracking</span>
+            </button>
+            <button type="button" class="role-tile reg-role-btn" data-role="caretaker" id="reg-role-caretaker">
+              <div class="role-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4.8 2.3A.3.3 0 0 1 5 2h4a2 2 0 0 1 2 2v5a6 6 0 0 1-6 6H2.5a.5.5 0 0 1-.5-.5v-3a2 2 0 0 1 2-2h1l-.2-7.2z"/><path d="M14 11h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2"/><path d="M10 16v2a4 4 0 0 0 4 4h0a4 4 0 0 0 4-4v-2"/></svg></div>
+              <span class="role-name">Caretaker</span>
+              <span class="role-desc">Monitor & manage</span>
+            </button>
+            <button type="button" class="role-tile reg-role-btn" data-role="helper" id="reg-role-helper">
+              <div class="role-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 18a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2"/><path d="M12 14a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><circle cx="12" cy="12" r="10"/></svg></div>
+              <span class="role-name">Helper</span>
+              <span class="role-desc">Assist locally</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="reg-step" id="reg-step-2">
+          <p class="step-title">Create your profile</p>
+          <div class="reg-role-badge" id="reg-selected-role"></div>
+          <label class="field">
+            <span class="field-label">Full Name</span>
+            <input type="text" id="reg-name" placeholder="e.g. Ramesh Kumar" required />
+          </label>
+          <label class="field">
+            <span class="field-label">Phone</span>
+            <input type="tel" id="reg-phone" placeholder="e.g. 9876543210" required />
+          </label>
+          <label class="field">
+            <span class="field-label">Email</span>
+            <input type="email" id="reg-email" placeholder="e.g. ramesh@mail.com" />
+          </label>
+          <button type="submit" class="btn btn-primary" id="reg-submit-btn">Create Account</button>
+          <button type="button" class="btn btn-ghost" id="reg-back-btn">← Back</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!--  SPLASH / ROLE SELECTOR                                      -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <div id="splash-screen" class="screen">
+    <div class="auth-container">
+      <div class="auth-blob"></div>
+      <div class="auth-blob auth-blob-2"></div>
+
+      <h1 class="brand-name"><span class="brand-med">Med</span>Guardian</h1>
+      <p class="auth-sub" id="splash-welcome">Select a dashboard to continue</p>
+
+      <div class="role-grid">
+        <button class="role-tile" data-role="patient" id="btn-role-patient">
+          <div class="role-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0z"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg></div>
+          <span class="role-name">Patient</span>
+          <span class="role-desc">Reminders & tracking</span>
+        </button>
+        <button class="role-tile" data-role="caretaker" id="btn-role-caretaker">
+          <div class="role-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4.8 2.3A.3.3 0 0 1 5 2h4a2 2 0 0 1 2 2v5a6 6 0 0 1-6 6H2.5a.5.5 0 0 1-.5-.5v-3a2 2 0 0 1 2-2h1l-.2-7.2z"/><path d="M14 11h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-2"/><path d="M10 16v2a4 4 0 0 0 4 4h0a4 4 0 0 0 4-4v-2"/></svg></div>
+          <span class="role-name">Caretaker</span>
+          <span class="role-desc">Monitor & manage</span>
+        </button>
+        <button class="role-tile" data-role="helper" id="btn-role-helper">
+          <div class="role-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 18a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2"/><path d="M12 14a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><circle cx="12" cy="12" r="10"/></svg></div>
+          <span class="role-name">Helper</span>
+          <span class="role-desc">Assist locally</span>
+        </button>
+      </div>
+      <button class="btn btn-ghost" id="splash-logout" style="margin-top:18px;font-size:.8rem">Switch Account</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!--  PATIENT                                                     -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <div id="patient-screen" class="screen">
+    <header class="top-bar">
+      <button class="icon-btn" id="patient-back"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <h2 class="top-title">Good Morning</h2>
+      <div class="status-dot" id="online-indicator" title="Online"></div>
+    </header>
+
+    <nav class="tab-bar">
+      <button class="tab active" data-tab="ptab-today" id="pnav-today">Today</button>
+      <button class="tab" data-tab="ptab-history" id="pnav-history">History</button>
+      <button class="tab" data-tab="ptab-sos" id="pnav-sos">SOS</button>
+    </nav>
+
+    <section id="ptab-today" class="ptab active">
+      <div class="section-head">Today's Medicines</div>
+      <div id="patient-med-list" class="card-list"></div>
+      <div id="patient-refill-alerts"></div>
+    </section>
+
+    <section id="ptab-history" class="ptab">
+      <div class="section-head">Medication History</div>
+      <div class="table-wrap">
+        <table class="data-table" id="patient-history-table">
+          <thead><tr><th>Date</th><th>Medicine</th><th>Status</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="ptab-sos" class="ptab">
+      <div class="sos-panel">
+        <p class="sos-title">Emergency Assistance</p>
+        <p class="sos-desc">Tap the button to alert your caretaker immediately and share your location.</p>
+        <button class="sos-btn" id="btn-sos"><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="#fff" stroke-width="2"><path d="M12 9v4"/><path d="M12 17h.01"/><circle cx="12" cy="12" r="10"/></svg></button>
+        <div id="sos-status" class="sos-feedback"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!--  REMINDER MODAL                                              -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <div id="reminder-modal" class="overlay">
+    <div class="modal">
+      <div class="modal-pill" id="reminder-pill-icon"></div>
+      <p class="modal-label" id="reminder-title">Time to take your medicine</p>
+      <h2 class="modal-med" id="reminder-med-name">BP Tablet</h2>
+      <p class="modal-time" id="reminder-time">8:00 AM</p>
+      <p class="modal-hint" id="reminder-instruction">After food</p>
+      <button class="btn btn-success btn-lg" id="btn-confirm-med">DONE ✓</button>
+      <button class="btn btn-outline" id="btn-skip-med">Skip for now</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!--  CARETAKER                                                   -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <div id="caretaker-screen" class="screen">
+    <header class="top-bar">
+      <button class="icon-btn" id="caretaker-back"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <h2 class="top-title">Caretaker</h2>
+      <div class="avatar-dot">C</div>
+    </header>
+
+    <div class="glass-card status-card" id="ct-status-card">
+      <div>
+        <p class="status-name ct-patient-name">Ramesh Kumar</p>
+        <p class="status-sub">Patient</p>
+      </div>
+      <span class="badge badge-ok" id="ct-status-badge">Good</span>
+    </div>
+
+    <div class="ring-section">
+      <svg class="ring-svg" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="52" class="ring-track" />
+        <circle cx="60" cy="60" r="52" class="ring-value" id="adherence-ring-fg" />
+      </svg>
+      <span class="ring-pct" id="adherence-text">0%</span>
+      <span class="ring-label">Adherence</span>
+    </div>
+
+    <div class="section-head">Manage Medicines <button class="add-btn" id="ct-add-med-btn">+ Add</button></div>
+    <div id="ct-manage-list" class="card-list"></div>
+
+    <div class="section-head">Today's Progress</div>
+    <div id="ct-today-list" class="card-list"></div>
+
+    <div class="section-head">Alerts</div>
+    <div id="ct-alerts" class="alert-list"></div>
+
+    <div class="section-head">Weekly Overview</div>
+    <div class="week-grid" id="weekly-calendar"></div>
+  </div>
+
+  <!-- Add Medicine Modal -->
+  <div id="add-med-modal" class="overlay">
+    <div class="modal" style="text-align:left">
+      <p class="modal-label" style="text-align:center;margin-bottom:16px;font-size:1rem;font-weight:700;color:var(--text)">Add Medicine</p>
+      <label class="field">
+        <span class="field-label">Select Medicine</span>
+        <select id="add-med-select" class="field-select">
+          <option value="">Choose a medicine…</option>
+          <option value="Aspirin|white">Aspirin</option>
+          <option value="Metformin|blue">Metformin (Diabetes)</option>
+          <option value="Amlodipine|red">Amlodipine (BP)</option>
+          <option value="Atorvastatin|yellow">Atorvastatin (Cholesterol)</option>
+          <option value="Vitamin D|yellow">Vitamin D</option>
+          <option value="Calcium|white">Calcium</option>
+          <option value="Omeprazole|green">Omeprazole (Acidity)</option>
+          <option value="Paracetamol|white">Paracetamol</option>
+          <option value="Losartan|red">Losartan (BP)</option>
+          <option value="Thyronorm|blue">Thyronorm (Thyroid)</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="field-label">Time</span>
+        <input type="time" id="add-med-time" value="08:00" />
+      </label>
+      <label class="field">
+        <span class="field-label">With Food</span>
+        <select id="add-med-food" class="field-select">
+          <option value="After food">After food</option>
+          <option value="Before food">Before food</option>
+          <option value="With food">With food</option>
+          <option value="Any time">Any time</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="field-label">Total Tablets</span>
+        <input type="number" id="add-med-qty" value="30" min="1" max="200" />
+      </label>
+      <label class="field">
+        <span class="field-label">Expiry Date</span>
+        <input type="date" id="add-med-expiry" />
+      </label>
+      <button class="btn btn-primary" id="add-med-save">Add Medicine</button>
+      <button class="btn btn-outline" id="add-med-cancel">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Edit Medicine Modal -->
+  <div id="edit-med-modal" class="overlay">
+    <div class="modal" style="text-align:left">
+      <p class="modal-label" style="text-align:center;margin-bottom:16px;font-size:1rem;font-weight:700;color:var(--text)">Edit Medicine</p>
+      <div class="reg-role-badge" id="edit-med-name-display"></div>
+      <label class="field">
+        <span class="field-label">Time</span>
+        <input type="time" id="edit-med-time" />
+      </label>
+      <label class="field">
+        <span class="field-label">With Food</span>
+        <select id="edit-med-food" class="field-select">
+          <option value="After food">After food</option>
+          <option value="Before food">Before food</option>
+          <option value="With food">With food</option>
+          <option value="Any time">Any time</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="field-label">Tablets Remaining</span>
+        <input type="number" id="edit-med-qty" min="0" max="200" />
+      </label>
+      <label class="field">
+        <span class="field-label">Expiry Date</span>
+        <input type="date" id="edit-med-expiry" />
+      </label>
+      <button class="btn btn-primary" id="edit-med-save">Save Changes</button>
+      <button class="btn btn-outline" id="edit-med-cancel">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Caretaker Expire/Low Stock Modal -->
+  <div id="caretaker-expire-modal" class="overlay">
+    <div class="modal modal-lg">
+      <div class="modal-pill alert-pill">!</div>
+      <p class="modal-label" style="color:var(--err)">Action Required</p>
+      <h2 class="modal-med">Attention Caretaker</h2>
+      <p class="modal-hint" style="margin-bottom:20px;">The following medications need your attention due to low stock or upcoming expiry.</p>
+      <div id="expire-modal-list" class="expire-list"></div>
+      <button class="btn btn-primary btn-lg" id="btn-expire-dismiss" style="margin-top:20px;">Acknowledged ✓</button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <!--  HELPER                                                      -->
+  <!-- ══════════════════════════════════════════════════════════════ -->
+  <div id="helper-screen" class="screen">
+    <header class="top-bar">
+      <button class="icon-btn" id="helper-back"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <h2 class="top-title">Helper</h2>
+      <div class="avatar-dot">H</div>
+    </header>
+
+    <div class="section-head">Patient Medicines</div>
+    <div id="helper-med-list" class="card-list"></div>
+
+    <div class="section-head">Alerts</div>
+    <div id="helper-alerts" class="alert-list"></div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
